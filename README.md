@@ -1,34 +1,84 @@
-﻿# Comparative Analysis of Traditional and Pipeline-Based Machine Learning Workflows
+﻿# Comparative Analysis of Traditional and Pipeline-Based Machine Learning Workflows for Survival Prediction
 
 ## Project Description
 
-This project focuses on understanding how different machine learning development approaches impact model building, efficiency, and scalability. Using the Titanic Survival Prediction dataset, two complete machine learning workflows were developed and compared: a traditional workflow with manually executed preprocessing steps and a pipeline-based workflow that automates the entire process.
+This project presents a comparative study between traditional machine learning workflows and pipeline-based machine learning workflows using the Titanic Survival Prediction dataset. The objective is to evaluate the impact of automation, reproducibility, scalability, and maintainability on the overall machine learning development process.
 
-The project involved handling missing values, encoding categorical features, scaling numerical variables, training classification models, and evaluating performance using industry-standard metrics. Multiple machine learning algorithms, including Logistic Regression, Decision Tree, Random Forest, and Support Vector Machine (SVM), were benchmarked to identify the most effective approach for predictive modeling.
+The traditional workflow involves manual execution of data preprocessing tasks such as missing value imputation, categorical encoding, feature scaling, feature combination, model training, and evaluation. In contrast, the pipeline-based workflow integrates these operations into a unified and automated machine learning pipeline, reducing code complexity and minimizing the risk of data leakage.
 
-Beyond model accuracy, the study examined important engineering aspects such as code maintainability, reproducibility, workflow automation, and deployment readiness. The pipeline-based approach demonstrated significant advantages by reducing manual effort, minimizing preprocessing errors, and creating a more structured and scalable machine learning solution.
-
-This project provided hands-on experience with the complete machine learning lifecycle, from raw data preprocessing to model evaluation and deployment preparation, while highlighting the importance of building robust and production-ready ML systems.
+Multiple classification algorithms, including Logistic Regression, Decision Tree, Random Forest, and Support Vector Machine (SVM), were implemented and benchmarked using accuracy metrics and cross-validation techniques. The project further incorporates feature engineering, model persistence using Pickle, and performance analysis to demonstrate industry-standard machine learning practices.
 
 ## Key Features
 
-* Built both traditional and pipeline-based machine learning workflows from scratch.
-* Performed data cleaning, missing value treatment, feature encoding, and feature scaling.
-* Compared multiple classification algorithms including Logistic Regression, Decision Tree, Random Forest, and SVM.
-* Evaluated model performance using Accuracy, Precision, Recall, F1-Score, and Cross-Validation.
-* Analyzed workflow efficiency, maintainability, and scalability across different approaches.
-* Implemented model persistence using Pickle for future deployment and inference.
-* Demonstrated best practices in machine learning engineering and workflow automation.
+* Comparison of Traditional and Pipeline-Based ML Workflows
+* Missing Value Imputation using SimpleImputer
+* One-Hot Encoding for Categorical Variables
+* Feature Scaling using MinMaxScaler
+* Feature Selection and Engineering
+* Multi-Model Comparison
+* Cross-Validation for Robust Performance Evaluation
+* Hyperparameter Optimization
+* Classification Metrics Analysis
+* Model Serialization using Pickle
+* Deployment-Ready Workflow
 
 ## Technologies Used
 
-Python | Pandas | NumPy | Scikit-Learn | Matplotlib | Seaborn | Pickle | Machine Learning | Cross Validation | Feature Engineering | Model Evaluation
+* Python
+* Pandas
+* NumPy
+* Scikit-Learn
+* Matplotlib
+* Seaborn
+* Pickle
 
-## Learning Outcomes
+## Machine Learning Models
 
-* Understanding the importance of automated ML pipelines.
-* Reducing data leakage and preprocessing inconsistencies.
-* Improving model reproducibility and maintainability.
-* Comparing model performance across different workflows.
-* Applying machine learning engineering principles to real-world problems.
+* Logistic Regression
+* Decision Tree Classifier
+* Random Forest Classifier
+* Support Vector Machine (SVM)
 
+## Workflow
+
+### Traditional Workflow
+
+1. Data Cleaning
+2. Missing Value Imputation
+3. One-Hot Encoding
+4. Feature Scaling
+5. Feature Concatenation
+6. Model Training
+7. Performance Evaluation
+
+### Pipeline-Based Workflow
+
+1. Automated Data Preprocessing
+2. Integrated Feature Engineering
+3. Automated Feature Scaling
+4. Model Training within Pipeline
+5. Cross-Validation
+6. Performance Evaluation
+7. Model Serialization
+
+## Evaluation Metrics
+
+* Accuracy
+* Cross-Validation Score
+* Precision
+* Recall
+* F1-Score
+* Confusion Matrix
+
+## Project Outcomes
+
+The study demonstrates that pipeline-based machine learning workflows significantly improve code maintainability, reproducibility, scalability, and deployment readiness while achieving comparable predictive performance. The results highlight the importance of automated workflows and industry-standard machine learning engineering practices for building reliable and production-ready ML systems.
+
+## Future Improvements
+
+* Integration of XGBoost and Gradient Boosting Models
+* Hyperparameter Tuning using GridSearchCV
+* ROC-AUC Performance Analysis
+* Streamlit-Based Deployment Dashboard
+* Automated Experiment Tracking
+* Model Monitoring and MLOps Integration

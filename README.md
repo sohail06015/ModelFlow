@@ -29,8 +29,31 @@ Multiple classification algorithms, including Logistic Regression, Decision Tree
 * NumPy
 * Scikit-Learn
 * Matplotlib
-* Seaborn
-* Pickle
+* XGBoost
+* Pickle (Python standard library)
+
+## Setup and Usage
+
+Use Python 3.10 or newer. From the project directory, create and activate a
+virtual environment, then install the project dependencies:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Run either workflow from the project directory:
+
+```powershell
+python withoutpipeline.py
+python pipeline.py
+```
+
+The pipeline workflow saves a ROC curve as `roc_curve.png` and its trained
+model as `pipe.pkl`. The traditional workflow saves its model and preprocessing
+objects as pickle files. Generated output files and the virtual environment
+are excluded from Git.
 
 ## Machine Learning Models
 

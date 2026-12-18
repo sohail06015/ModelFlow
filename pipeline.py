@@ -9,6 +9,8 @@
 import numpy as np
 import pandas as pd
 import pickle
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from sklearn.model_selection import (
@@ -251,7 +253,8 @@ plt.plot(fpr,tpr)
 plt.xlabel("False Positive Rate")
 plt.ylabel("True Positive Rate")
 plt.title("ROC Curve")
-plt.show()
+plt.savefig("roc_curve.png", bbox_inches="tight")
+plt.close()
 
 # ==========================================
 # FEATURE IMPORTANCE
@@ -265,7 +268,8 @@ preprocessor = Pipeline([
 ])
 
 X_train_processed = preprocessor.fit_transform(
-    X_train
+    X_train,
+    y_train
 )
 
 rf = RandomForestClassifier()

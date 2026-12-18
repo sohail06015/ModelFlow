@@ -158,7 +158,7 @@ models = {
         ),
 
     "SVM":
-        SVC(probability=True)
+        SVC(probability=True, random_state=42)
 }
 
 results = []
@@ -186,7 +186,7 @@ for name, model in models.items():
         model,
         X_train,
         y_train,
-        cv=3
+        cv=5
     ).mean()
 
     results.append(
@@ -201,6 +201,15 @@ for name, model in models.items():
     print("Accuracy:", accuracy)
     print("CV Score:", round(cv_score, 4))
     print()
+
+traditional_comparison_df = pd.DataFrame(
+    results,
+    columns=["Model", "Test Accuracy", "CV Accuracy"]
+)
+traditional_comparison_df.to_csv(
+    "traditional_model_comparison.csv",
+    index=False
+)
 
 # =====================================
 # BEST MODEL

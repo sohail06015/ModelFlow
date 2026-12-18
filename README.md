@@ -43,17 +43,27 @@ py -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Run either workflow from the project directory:
+Run both workflows in sequence and generate a side-by-side comparison graph:
 
 ```powershell
-python withoutpipeline.py
-python pipeline.py
+& ".\.venv\Scripts\python.exe" .\run_comparison.py
 ```
 
-The pipeline workflow saves a ROC curve as `roc_curve.png` and its trained
-model as `pipe.pkl`. The traditional workflow saves its model and preprocessing
-objects as pickle files. Generated output files and the virtual environment
-are excluded from Git.
+The runner first prints the traditional workflow's results, then the pipeline's
+results, and automatically opens all generated graphs together in your browser.
+The workflow comparison graph compares test and cross-validation accuracy for
+the models shared by both workflows. The pipeline workflow compares
+all five classifiers using cross-validation
+accuracy and test-set accuracy, precision, recall, F1, and ROC-AUC. It prints
+the KPI table and saves it to `model_comparison.csv`, with a comparison graph
+in `model_kpi_comparison.png`. It also saves the ROC curve as `roc_curve.png`
+and its trained model as `pipe.pkl`. The traditional workflow saves its model
+and preprocessing objects as pickle files, plus its comparison scores to
+`traditional_model_comparison.csv`. Generated output files and the virtual
+environment are excluded from Git.
+
+The included Titanic sample has only 15 rows, so test-set KPI scores are for
+demonstration and may vary substantially with a larger dataset.
 
 ## Machine Learning Models
 

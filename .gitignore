@@ -3,3 +3,8 @@ __pycache__/
 *.py[cod]
 *.pkl
 roc_curve.png
+model_kpi_comparison.png
+model_comparison.csv
+traditional_model_comparison.csv
+workflow_comparison.png
+workflow_report.html

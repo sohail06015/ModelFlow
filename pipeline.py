@@ -36,6 +36,9 @@ from sklearn.metrics import (
     accuracy_score,
     classification_report,
     confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
     roc_auc_score,
     roc_curve
 )
@@ -116,22 +119,25 @@ models = {
         LogisticRegression(max_iter=1000),
 
     "Decision Tree":
-        DecisionTreeClassifier(),
+        DecisionTreeClassifier(random_state=42),
 
     "Random Forest":
-        RandomForestClassifier(),
+        RandomForestClassifier(random_state=42),
 
     "SVM":
-        SVC(probability=True),
+        SVC(probability=True, random_state=42),
 
     "XGBoost":
         XGBClassifier(
-            eval_metric='logloss'
+            eval_metric='logloss',
+            random_state=42
         )
 }
 
 print("\nMODEL COMPARISON")
 print("="*50)
+
+comparison_results = []
 
 for name, model in models.items():
 
@@ -151,10 +157,54 @@ for name, model in models.items():
         scoring='accuracy'
     )
 
-    print(
-        f"{name}: "
-        f"{scores.mean():.4f}"
-    )
+    pipe.fit(X_train, y_train)
+    model_predictions = pipe.predict(X_test)
+    model_probabilities = pipe.predict_proba(X_test)[:, 1]
+
+    comparison_results.append({
+        "Model": name,
+        "CV Accuracy": scores.mean(),
+        "Test Accuracy": accuracy_score(y_test, model_predictions),
+        "Precision": precision_score(
+            y_test, model_predictions, zero_division=0
+        ),
+        "Recall": recall_score(y_test, model_predictions, zero_division=0),
+        "F1 Score": f1_score(y_test, model_predictions, zero_division=0),
+        "ROC-AUC": (
+            roc_auc_score(y_test, model_probabilities)
+            if y_test.nunique() > 1
+            else np.nan
+        )
+    })
+
+comparison_df = pd.DataFrame(comparison_results)
+print(comparison_df.to_string(index=False, float_format=lambda value: f"{value:.3f}"))
+
+kpi_columns = [
+    "CV Accuracy",
+    "Test Accuracy",
+    "Precision",
+    "Recall",
+    "F1 Score",
+    "ROC-AUC"
+]
+comparison_df.to_csv("model_comparison.csv", index=False)
+
+comparison_df.set_index("Model")[kpi_columns].plot(
+    kind="bar",
+    figsize=(12, 6)
+)
+plt.ylim(0, 1.05)
+plt.ylabel("Score")
+plt.title("Model KPI Comparison")
+plt.xticks(rotation=20, ha="right")
+plt.grid(axis="y", linestyle="--", alpha=0.4)
+plt.legend(title="KPI", bbox_to_anchor=(1.02, 1), loc="upper left")
+plt.tight_layout()
+plt.savefig("model_kpi_comparison.png", bbox_inches="tight")
+plt.close()
+print("\nKPI chart saved to model_kpi_comparison.png")
+print("KPI table saved to model_comparison.csv")
 
 # ==========================================
 # RANDOM FOREST TUNING
